@@ -1,0 +1,19 @@
+# Configuration locale
+.env
+.env.local
+
+# Fichiers générés localement
+*.log
+.DS_Store
+Thumbs.db
+
+# Outils et IDE
+/.idea/
+/.vscode/
+
+# Conserver les images de démonstration versionnées,
+# mais ignorer les futurs téléversements locaux.
+/uploads/recipes/*
+!/uploads/recipes/1-chocolate-au-mousse.jpg
+!/uploads/recipes/2-gratin-dauphinois.jpg
+!/uploads/recipes/3-salade.jpg

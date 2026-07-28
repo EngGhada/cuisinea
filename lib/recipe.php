@@ -1,45 +1,64 @@
 <?php
 
-function getRecipeById(PDO $pdo, int $id) {
-    $query = $pdo->prepare("SELECT * FROM recipes WHERE id = :id");
-    $query->bindParam(':id', $id, PDO::PARAM_INT);
+function getRecipeById(PDO $pdo, int $id): array|false
+{
+    $query = $pdo->prepare('SELECT * FROM recipes WHERE id = :id');
+    $query->bindValue(':id', $id, PDO::PARAM_INT);
     $query->execute();
+
     return $query->fetch();
 }
 
-function getRecipeImage(string|null $image) {
-    if ($image === null) {
-        return _ASSETS_IMG_PATH_.'recipe_default.jpg';
-    } else {
-        return _RECIPES_IMG_PATH_.$image;
-    }
+function getRecipeImage(?string $image): string
+{
+    return $image
+        ? _RECIPES_IMG_PATH_ . $image
+        : _ASSETS_IMG_PATH_ . 'recipe_default.jpg';
 }
 
-function getRecipes(PDO $pdo, int $limit = null) {
+function getRecipes(PDO $pdo, ?int $limit = null): array
+{
     $sql = 'SELECT * FROM recipes ORDER BY id DESC';
 
-    if ($limit) {
+    if ($limit !== null) {
         $sql .= ' LIMIT :limit';
     }
 
     $query = $pdo->prepare($sql);
 
-    if ($limit) {
-        $query->bindParam(':limit', $limit, PDO::PARAM_INT);
+    if ($limit !== null) {
+        $query->bindValue(':limit', $limit, PDO::PARAM_INT);
     }
 
     $query->execute();
+
     return $query->fetchAll();
 }
- // Une fonction pour ajouter une nouvelle recette qui retourne true ou false
-function saveRecipe(PDO $pdo, int $category, string $title, string $description, string $ingredients, string $instructions, string|null $image) {
-    $sql = "INSERT INTO `recipes` (`id`, `category_id`, `title`, `description`, `ingredients`, `instructions`, `image`) VALUES (NULL, :category_id, :title, :description, :ingredients, :instructions, :image);";
+
+function saveRecipe(
+    PDO $pdo,
+    int $category,
+    string $title,
+    string $description,
+    string $ingredients,
+    string $instructions,
+    ?string $image
+): bool {
+    $sql = <<<'SQL'
+        INSERT INTO recipes
+            (category_id, title, description, ingredients, instructions, image)
+        VALUES
+            (:category_id, :title, :description, :ingredients, :instructions, :image)
+        SQL;
+
     $query = $pdo->prepare($sql);
-    $query->bindParam(':category_id', $category, PDO::PARAM_INT);
-    $query->bindParam(':title', $title, PDO::PARAM_STR);
-    $query->bindParam(':description', $description, PDO::PARAM_STR);
-    $query->bindParam(':ingredients', $ingredients, PDO::PARAM_STR);
-    $query->bindParam(':instructions', $instructions, PDO::PARAM_STR);
-    $query->bindParam(':image', $image, PDO::PARAM_STR);
-    return $query->execute();
+
+    return $query->execute([
+        'category_id' => $category,
+        'title' => trim($title),
+        'description' => trim($description),
+        'ingredients' => trim($ingredients),
+        'instructions' => trim($instructions),
+        'image' => $image,
+    ]);
 }

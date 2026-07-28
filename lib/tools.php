@@ -1,35 +1,29 @@
 <?php
 
-//La fonction prend une chaîne de texte et la divise en un tableau en utilisant les sauts de ligne comme séparateur.
-//The Function takes a text string and splits it into an array using line breaks as the separator.
-function linesToArray(string $string) {
-    return explode(PHP_EOL, $string);
+function e(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-
-function slugify($text, string $divider = '-')
+function linesToArray(string $string): array
 {
-  // replace non letter or digits by divider
-  $text = preg_replace('~[^\pL\d]+~u', $divider, $text);
+    $lines = preg_split('/\R/u', $string) ?: [];
 
-  // transliterate
-  $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
+    return array_values(array_filter(
+        array_map('trim', $lines),
+        static fn (string $line): bool => $line !== ''
+    ));
+}
 
-  // remove unwanted characters
-  $text = preg_replace('~[^-\w]+~', '', $text);
+function slugify(string $text, string $divider = '-'): string
+{
+    $text = preg_replace('~[^\pL\d]+~u', $divider, $text) ?? '';
+    $transliterated = iconv('utf-8', 'us-ascii//TRANSLIT//IGNORE', $text);
+    $text = $transliterated !== false ? $transliterated : $text;
+    $text = preg_replace('~[^-\w]+~', '', $text) ?? '';
+    $text = trim($text, $divider);
+    $text = preg_replace('~-+~', $divider, $text) ?? '';
+    $text = strtolower($text);
 
-  // trim
-  $text = trim($text, $divider);
-
-  // remove duplicate divider
-  $text = preg_replace('~-+~', $divider, $text);
-
-  // lowercase
-  $text = strtolower($text);
-
-  if (empty($text)) {
-    return 'n-a';
-  }
-
-  return $text;
+    return $text !== '' ? $text : 'n-a';
 }

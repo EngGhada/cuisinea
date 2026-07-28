@@ -1,0 +1,75 @@
+body {
+  background: #fffdfb;
+  color: #2f2a28;
+}
+
+main {
+  min-height: 60vh;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: #b64c34;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-logo {
+  border-radius: 2rem;
+  box-shadow: 0 1.5rem 4rem rgba(117, 64, 43, 0.12);
+}
+
+.recipe-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2.5rem rgba(74, 45, 34, 0.12) !important;
+}
+
+.recipe-detail-image {
+  width: 100%;
+  max-height: 32rem;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 3rem rgba(74, 45, 34, 0.14);
+}
+
+.auth-panel,
+.form-panel {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: #fff;
+  border: 1px solid #f2dfd9;
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 3rem rgba(74, 45, 34, 0.08);
+}
+
+.auth-panel {
+  max-width: 34rem;
+}
+
+.form-panel {
+  max-width: 52rem;
+}
+
+.empty-state {
+  padding: 4rem 1.5rem;
+  background: #fff7f3;
+  border: 1px dashed #f0b5a7;
+  border-radius: 1.25rem;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--primary) !important;
+}
